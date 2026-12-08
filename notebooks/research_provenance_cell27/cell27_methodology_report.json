@@ -1,0 +1,85 @@
+{
+    "cell": 27,
+    "title": "Source-Code Provenance and Data Leakage Verification",
+    "timestamp_utc": "2026-11-30T23:12:13.566119+00:00",
+    "notebooks_discovered": 6,
+    "source_cells_extracted": 116,
+    "audit_status_counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "REVIEW": 0,
+        "MANUAL": 7,
+        "UNVERIFIED": 0
+    },
+    "primary_model": "Edge XGBoost",
+    "frozen_edge_threshold": 0.933349072933197,
+    "published_test_f1": 0.8148148148148148,
+    "test_predictions_generated": false,
+    "models_retrained": false,
+    "thresholds_optimized": false,
+    "audit_records": [
+        {
+            "Category": "Dataset",
+            "Check": "Original transaction separation",
+            "Status": "MANUAL",
+            "Evidence": "Feature-label splits available. Candidate index variables: []. Original source identity has not been proven.",
+            "Required Action": "Inspect the original split-generation code and verify disjoint original source row IDs."
+        },
+        {
+            "Category": "Preprocessing",
+            "Check": "Scaler fitted exclusively on training data",
+            "Status": "MANUAL",
+            "Evidence": "2 scaler variables found; 2 candidate fitting cells.",
+            "Required Action": "Verify the executed scaler.fit or fit_transform uses training data only, and that validation/test use transform without refitting."
+        },
+        {
+            "Category": "Preprocessing",
+            "Check": "Identical preprocessing procedure",
+            "Status": "MANUAL",
+            "Evidence": "Feature ordering consistent=True. 42 candidate source cells.",
+            "Required Action": "Verify training, validation, and test use identical transformations and feature ordering."
+        },
+        {
+            "Category": "Thresholds",
+            "Check": "Frozen edge threshold numerical identity",
+            "Status": "PASS",
+            "Evidence": "Expected=0.933349072933197, Observed=0.933349072933197",
+            "Required Action": ""
+        },
+        {
+            "Category": "Thresholds",
+            "Check": "Edge threshold selected before test evaluation",
+            "Status": "MANUAL",
+            "Evidence": "Threshold value checked, but current runtime does not prove historical execution chronology.",
+            "Required Action": "Review notebook execution history, saved outputs, and version-control history to confirm the threshold was selected before test evaluation."
+        },
+        {
+            "Category": "Hybrid",
+            "Check": "Hybrid policies frozen before test evaluation",
+            "Status": "MANUAL",
+            "Evidence": "Runtime policy variables located. Their values do not establish the exact policies used in Cell 21.",
+            "Required Action": "Compare the exact RF and RF-AND-IF policies used in Cell 21 with their validation-selected configurations in Cells 19 and 20."
+        },
+        {
+            "Category": "Isolation Forest",
+            "Check": "Fixed-reference test percentile calibration",
+            "Status": "MANUAL",
+            "Evidence": "Available calibration variables inspected. Variable presence does not prove calibration against a fixed reference distribution.",
+            "Required Action": "Inspect Cell 21. Confirm that test anomaly scores are mapped using a fixed training or pre-established calibration distribution, not ranked within the test set itself."
+        },
+        {
+            "Category": "Results",
+            "Check": "Published confusion matrix arithmetic",
+            "Status": "PASS",
+            "Evidence": "All three published configurations recomputed from their confusion counts.",
+            "Required Action": ""
+        },
+        {
+            "Category": "Results",
+            "Check": "Prediction-level result provenance",
+            "Status": "MANUAL",
+            "Evidence": "1 candidate prediction variables found. Published metrics were checked arithmetically.",
+            "Required Action": "Identify the exact saved prediction arrays from Cell 21 and independently reconcile their confusion matrices with Cell 23."
+        }
+    ]
+}

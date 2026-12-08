@@ -1,0 +1,25 @@
+{
+  "cell": 26,
+  "title": "Methodology Evidence and Final Research Audit Closure",
+  "timestamp_utc": "2026-11-30T23:12:13.320050+00:00",
+  "python_version": "3.14.6",
+  "random_seed": 42,
+  "primary_model": "Edge XGBoost",
+  "frozen_edge_threshold": 0.933349072933197,
+  "independent_test_f1": 0.8148148148148148,
+  "test_transactions": 42559,
+  "test_fraud_transactions": 71,
+  "hybrid_additional_true_positives": 0,
+  "hybrid_additional_false_positives": 3,
+  "audit_status_counts": {
+    "PASS": 11,
+    "FAIL": 0,
+    "REVIEW": 0,
+    "MANUAL": 7,
+    "NOT VERIFIED": 0
+  },
+  "artifacts_found": 21,
+  "artifacts_expected": 21,
+  "audit_closed": false,
+  "note": "Audit values are based on existing notebook variables and previously reported test confusion matrices. No models were fitted and no new test predictions generated."
+}

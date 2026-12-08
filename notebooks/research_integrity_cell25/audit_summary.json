@@ -1,0 +1,17 @@
+{
+    "audit": "Cell 25 Final Research Integrity Verification",
+    "timestamp_utc": "2026-11-30T23:12:13.018894+00:00",
+    "python": "3.14.6",
+    "total_checks": 20,
+    "pass": 13,
+    "fail": 0,
+    "review": 0,
+    "manual": 7,
+    "research_model": "Edge XGBoost",
+    "frozen_edge_threshold": 0.933349072933197,
+    "independent_test_f1": 0.814815,
+    "retraining_performed": false,
+    "new_test_predictions_generated": false,
+    "threshold_optimization_performed": false,
+    "audit_fully_resolved": false
+}
